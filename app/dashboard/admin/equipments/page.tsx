@@ -16,7 +16,9 @@ const AllEquipmentsPage = async () => {
         </p>
       </div>
 
-      <AllEquipments equipments={allEquipments || []} />
+      <AllEquipments
+        equipments={allEquipments || []}
+      />
     </div>
   );
 };

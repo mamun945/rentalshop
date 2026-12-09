@@ -44,8 +44,6 @@ export type Equipment = {
 
 type Props = {
   equipments: Equipment[];
-  onUpdate: (id: string, status: string) => void;
-  onDelete: (id: string) => void;
 };
 
 type tStatus = "rejected" | "approved" | "pending";

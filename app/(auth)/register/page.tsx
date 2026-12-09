@@ -77,7 +77,14 @@ const RegisterPage = () => {
             }
 
             toast.success("Registration successful!");
-            await authClient.signOut();
+
+            const { error: signOutError } = await authClient.signOut({});
+
+            if (signOutError) {
+                console.log("SignOut Error:", signOutError);
+                return;
+            }
+
             router.push("/login");
             router.refresh();
 

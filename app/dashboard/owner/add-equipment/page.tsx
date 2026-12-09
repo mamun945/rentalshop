@@ -441,7 +441,7 @@ const AddEquipmentPage = () => {
                                     {user.email}
                                 </p>
                                 <span className="mt-1 inline-block rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold capitalize text-indigo-700">
-                                    {user.role || "owner"}
+                                    {"owner"}
                                 </span>
                             </div>
                         </div>
