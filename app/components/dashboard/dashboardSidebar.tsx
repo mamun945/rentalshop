@@ -132,7 +132,18 @@ export function DashboardSidebar() {
     const { data: session, isPending } = authClient.useSession();
     const pathname = usePathname();
 
-    const user = session?.user;
+    const user = (
+        session as
+            | {
+                  user?: {
+                      role?: string;
+                      name?: string | null;
+                      image?: string | null;
+                  };
+              }
+            | null
+            | undefined
+    )?.user;
 
     const role = (user?.role as Role) || "customer";
 

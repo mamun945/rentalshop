@@ -23,7 +23,16 @@ const Navbar = () => {
   const router = useRouter();
 
   const { data: session, isPending } = useSession();
-  const user = session?.user;
+  const user = (
+    session as unknown as {
+      user?: {
+        role?: string;
+        image?: string | null;
+        name?: string | null;
+        email?: string | null;
+      };
+    } | null
+  )?.user;
   const navLinks = [
     { name: "Home", href: "/" },
     { name: "All Equipment", href: "/allequipments" },
@@ -45,7 +54,7 @@ const Navbar = () => {
   ];
 
   const handleSignOut = async () => {
-    await authClient.signOut();
+  const result = await authClient.signOut({});
     router.push("/login");
     router.refresh();
   };

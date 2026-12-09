@@ -5,7 +5,7 @@ const MyEquipmentsPage = async () => {
   const equipments = await getEquipment();
 
   // MongoDB ObjectId কে string-এ convert করা
-  const formattedEquipments = equipments.map((equipment: string[]) => ({
+  const formattedEquipments = equipments.map((equipment) => ({
     ...equipment,
     _id: equipment._id.toString(),
   }));

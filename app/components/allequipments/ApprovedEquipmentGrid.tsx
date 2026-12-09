@@ -100,13 +100,14 @@ const ApprovedEquipmentGrid = ({
   // Get logged-in user session
   const { data: session, isPending } = authClient.useSession();
 
-  const userId = session?.user?.id;
+  const currentUser = (session as
+    | { user?: { id?: string; role?: string } }
+    | null
+    | undefined)?.user;
+
+  const userId = currentUser?.id;
 
   // Check customer role
-  const currentUser = session?.user as
-    | { role?: string }
-    | undefined;
-
   const isCustomer = currentUser?.role === "customer";
 
   // Store favorite equipment IDs

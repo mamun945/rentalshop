@@ -33,7 +33,14 @@ const categories = [
 
 const AddEquipmentPage = () => {
     const { data: session } = useSession();
-    const user = session?.user;
+    const user = (session as {
+        user: {
+            id: string;
+            name: string;
+            email: string;
+            image?: string | null;
+        };
+    } | null)?.user;
 
     const [loading, setLoading] = useState(false);
     const [imageError, setImageError] = useState(false);
