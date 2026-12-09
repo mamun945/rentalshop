@@ -1,3 +1,4 @@
+"use cache";
 import { User } from "@/app/components/dashboard/admin/UsersTable";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL
@@ -36,7 +37,9 @@ export const userDelete = async (userId: string) => {
 
 //get all equipments 
 export const getAllEquipments = async () => {
-  const res = await fetch(`${BASE_URL}/equipments`)
+  const res = await fetch(`${BASE_URL}/equipments`,{
+    cache: 'no-store'},
+  )
   return res.json();
 }
 

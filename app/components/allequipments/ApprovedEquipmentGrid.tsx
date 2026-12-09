@@ -117,10 +117,7 @@ const ApprovedEquipmentGrid = ({
 
   // Get favorites from database
   useEffect(() => {
-    if (!userId) {
-      setFavoriteIds(new Set<string>());
-      return;
-    }
+    if (!userId) return;
 
     const fetchFavorites = async (): Promise<void> => {
       try {

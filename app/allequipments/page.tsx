@@ -1,10 +1,14 @@
 
+import { Suspense } from "react";
+import { connection } from "next/server";
 
 import ApprovedEquipmentGrid from "../components/allequipments/ApprovedEquipmentGrid";
 import { getAllEquipments } from "../lib/action/admin";
 import { EquipmentData } from "../lib/type/type";
 
-const AllEquipmentsPage = async () => {
+const AllEquipmentsContent = async () => {
+  await connection();
+
   const allEquipments: EquipmentData[] = await getAllEquipments();
 
   const equipments = allEquipments.filter(
@@ -39,6 +43,22 @@ const AllEquipmentsPage = async () => {
 
       </div>
     </div>
+  );
+};
+
+const AllEquipmentsPage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">
+          <p className="text-lg font-medium text-indigo-600">
+            Loading Equipment...
+          </p>
+        </div>
+      }
+    >
+      <AllEquipmentsContent />
+    </Suspense>
   );
 };
 

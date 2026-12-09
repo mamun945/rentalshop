@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import {
   XCircle,
   CreditCard,
@@ -13,7 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-const PaymentCancelPage = () => {
+const PaymentCancelContent = () => {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
 
@@ -21,23 +22,20 @@ const PaymentCancelPage = () => {
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
       <div className="w-full max-w-lg rounded-3xl border border-slate-100 bg-white p-8 text-center shadow-xl sm:p-10">
 
-        {/* Cancel Icon */}
         <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-red-100">
           <XCircle size={55} className="text-red-500" />
         </div>
 
-        {/* Cancel Message */}
         <h1 className="mt-7 text-3xl font-extrabold text-slate-900">
           Payment Cancelled!
         </h1>
 
         <p className="mt-3 text-sm leading-7 text-slate-500">
-          Your payment was not completed. Don not worry!
+          Your payment was not completed. Do not worry!
           Your booking has not been confirmed.
           You can try again whenever you are ready.
         </p>
 
-        {/* Information */}
         <div className="mt-7 rounded-2xl border border-red-100 bg-red-50 p-5 text-left">
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white">
@@ -66,10 +64,8 @@ const PaymentCancelPage = () => {
           )}
         </div>
 
-        {/* Buttons */}
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           <Button
- 
             className="h-12 rounded-xl bg-indigo-600 font-bold hover:bg-indigo-700"
           >
             <Link href="/all-equipment">
@@ -79,7 +75,6 @@ const PaymentCancelPage = () => {
           </Button>
 
           <Button
-   
             variant="outline"
             className="h-12 rounded-xl font-bold"
           >
@@ -90,7 +85,6 @@ const PaymentCancelPage = () => {
           </Button>
         </div>
 
-        {/* Support */}
         <div className="mt-7 flex items-center justify-center gap-2 text-xs text-slate-400">
           <Headphones size={15} />
           Need help? Contact our support team.
@@ -98,6 +92,20 @@ const PaymentCancelPage = () => {
 
       </div>
     </div>
+  );
+};
+
+const PaymentCancelPage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center">
+          Loading...
+        </div>
+      }
+    >
+      <PaymentCancelContent />
+    </Suspense>
   );
 };
 

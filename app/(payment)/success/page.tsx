@@ -3,6 +3,8 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
+
 import {
   CheckCircle2,
   Package,
@@ -12,7 +14,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-const PaymentSuccessPage = () => {
+const PaymentSuccessContent = () => {
   const searchParams = useSearchParams();
   const sessionId = searchParams.get("session_id");
 
@@ -94,6 +96,22 @@ const PaymentSuccessPage = () => {
         </p>
       </div>
     </div>
+  );
+};
+
+const PaymentSuccessPage = () => {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex min-h-screen items-center justify-center">
+          <p className="text-lg font-medium text-indigo-600">
+            Loading Payment Details...
+          </p>
+        </div>
+      }
+    >
+      <PaymentSuccessContent />
+    </Suspense>
   );
 };
 
