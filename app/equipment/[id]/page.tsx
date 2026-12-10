@@ -18,6 +18,8 @@ import {
 import { auth } from "@/app/lib/auth";
 import { headers } from "next/headers";
 import BookEquipmentModal from "@/app/components/dashboard/customer/BookEquipmentModal";
+import { redirect } from "next/navigation";
+
 
 export const instant = false;
 
@@ -47,6 +49,10 @@ const PublicEquipmentDetailsPage = async ({ params }: Props) => {
   }
 
   const equipment = await getSingleEquipment(id);
+
+  if(!user){
+    redirect('/login')
+  }
 
   const {
     equipmentName,
