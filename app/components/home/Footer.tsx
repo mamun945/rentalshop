@@ -19,6 +19,10 @@ import {
 } from "react-icons/fa6";
 
 const FooterPage = () => {
+    const [year, setYear] = React.useState(2026);
+    React.useEffect(() => {
+        setYear(new Date().getFullYear());
+    }, []);
     return (
         <footer className="bg-gray-950 text-gray-300">
 
@@ -206,7 +210,7 @@ const FooterPage = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
 
                     <p className="text-gray-500 text-sm text-center">
-                        © {new Date().getFullYear()} ShopRent. All rights reserved.
+                        © {year} ShopRent. All rights reserved.
                     </p>
 
                     <div className="flex items-center gap-1 text-gray-500 text-sm">

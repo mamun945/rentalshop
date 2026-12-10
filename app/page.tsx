@@ -7,6 +7,8 @@ import HomeHowitworksPage from "./components/home/Howitworks";
 import HomeRecentlyEquipmentPage from "./components/home/RecentlyEquipment";
 import HomesixproductPage from "./components/home/sixproduct";
 
+export const instant = false;
+
 export default function Home() {
   return (
     <div>
