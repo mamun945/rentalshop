@@ -1,5 +1,4 @@
 import { requireRole } from '@/app/lib/action/routemaintain';
-import React from 'react';
 
 export const instant = false;
 

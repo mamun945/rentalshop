@@ -7,6 +7,7 @@ export const requireRole = async (role: string) => {
     const session = await auth.api.getSession({
         headers: await headers() // you need to pass the headers object.
     })
+    console.log('session', session)
     if (!session || session?.user?.role!= role) {
         redirect('/unauthorized')
     }

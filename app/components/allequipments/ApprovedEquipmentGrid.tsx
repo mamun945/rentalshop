@@ -307,7 +307,7 @@ const ApprovedEquipmentGrid = ({
 
               {/* View Details Button */}
               <Link
-                href={`/dashboard/owner/my-equipment/${equipmentId}`}
+                href={`/equipment/${equipmentId}`}
                 className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 font-semibold text-white transition hover:bg-indigo-700"
               >
                 View Details

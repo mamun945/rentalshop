@@ -151,9 +151,9 @@ const Navbar = () => {
         <div className="md:hidden">
           <Sheet>
             <SheetTrigger>
-              <button className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-600">
+              <span className="rounded-lg border border-slate-200 p-2 text-slate-700 transition hover:bg-indigo-50 hover:text-indigo-600">
                 <Menu size={24} />
-              </button>
+              </span>
             </SheetTrigger>
 
             <SheetContent side="right" className="w-[280px]">

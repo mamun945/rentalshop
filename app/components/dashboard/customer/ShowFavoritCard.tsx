@@ -178,7 +178,7 @@ const ShowFavoritCardPage = async ({
                         {/* Action Buttons */}
                         <div className="flex shrink-0 flex-row gap-3 border-t border-slate-100 pt-4 md:w-40 md:flex-col md:border-l md:border-t-0 md:pl-5 md:pt-0">
                             <Link
-                                href={`/dashboard/owner/my-equipment/${equipmentId}`}
+                                href={`/equipment/${equipmentId}`}
                                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 md:w-full"
                             >
                                 <Eye size={17} />
