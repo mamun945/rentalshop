@@ -230,13 +230,11 @@ const handlePay = async () => {
                 setOpen(value);
             }
         }}>
-            <DialogTrigger>
-                <Button
-                    disabled={!canBook}
-                    className="w-full rounded-xl bg-indigo-600 py-6 text-base font-bold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                    {canBook ? "Book Now" : "Booking Unavailable"}
-                </Button>
+            <DialogTrigger
+                disabled={!canBook}
+                className="w-full rounded-xl bg-indigo-600 py-6 text-base font-bold text-white shadow-lg shadow-indigo-100 transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+            >
+                {canBook ? "Book Now" : "Booking Unavailable"}
             </DialogTrigger>
             <DialogContent className="max-h-[90vh] max-w-xl overflow-y-auto rounded-2xl border-0 p-0">
 
